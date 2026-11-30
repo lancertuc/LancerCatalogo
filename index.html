@@ -887,7 +887,9 @@
     .card-model { font-size: 17px; }
     .card-price { font-size: 22px; }
     .card-cta { padding: 9px 12px; font-size: 12px; }
-    .card-cta span { display: none; }
+    .card-cta span { display: inline; }
+    .card-cta-full { font-size: 12px; padding: 10px 7px; gap: 5px; }
+    .card-cta-full svg { flex-shrink: 0; width: 13px; height: 13px; }
     .canje-banner { padding: 20px; }
     .canje-banner-content h3 { font-size: 22px; }
     .tab { font-size: 18px; margin-right: 20px; }
@@ -1455,7 +1457,8 @@ function renderGrid() {
     const capacityText = item.ram ? item.ram + '/' + item.cap + 'GB' : item.cap + ' GB';
     const ofertaBadge = item.oferta ? `<div class="oferta-badge">🔥 OFERTA</div>` : '';
 
-    const waMsg = encodeURIComponent(`Hola! Quiero consultar precio y disponibilidad del ${productName} de ${item.ram ? item.ram + '/' : ''}${item.cap}GB${item.color ? ' (' + item.color + ')' : ''} para reservarlo en el local 🙌`);
+    const conditionText = isUsado ? (item.asis ? 'ASIS' : 'seminuevo, batería ' + item.baterias.join(' / ')) : 'sellado';
+    const waMsg = encodeURIComponent(`¡Hola Lancer! Quiero consultar precio y disponibilidad del ${productName} de ${item.ram ? item.ram + '/' : ''}${item.cap}GB (${conditionText})${item.color ? ' color ' + item.color : ''}.`);
     const trackData = `${item.modelo}_${item.cap}GB`;
     const canjeGroup = isUsado ? 'usados' : 'sellados';
     const canjeTarget = isUsado ? productName : productName + ' ' + (item.ram ? item.ram + '/' : '') + item.cap + 'GB';
