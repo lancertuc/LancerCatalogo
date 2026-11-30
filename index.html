@@ -308,13 +308,14 @@
   .hero-canje-visual { min-width: 0; }
   .hero-canje-phones {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    grid-template-columns: minmax(0, .85fr) 44px minmax(0, 1.45fr);
     align-items: center;
     gap: 10px;
   }
   .hero-canje-phone { display: flex; align-items: center; flex-direction: column; min-width: 0; gap: 12px; }
   .hero-canje-phone img { width: 100%; height: clamp(140px, 22vw, 240px); object-fit: contain; display: block; }
-  .hero-canje-phone:first-child img { transform: scale(.86); }
+  .hero-canje-phone img { mix-blend-mode: multiply; }
+  .hero-canje-phone:first-child img { transform: scale(.93); }
   .hero-canje-phone span { font-size: 13px; font-weight: 600; text-align: center; color: #515154; }
   .hero-canje-phone:last-child span { color: #005bb8; }
   .hero-canje-arrow {
@@ -1012,9 +1013,9 @@
     </div>
     <div class="hero-canje-visual" aria-hidden="true">
       <div class="hero-canje-phones">
-        <div class="hero-canje-phone"><img src="13.webp" alt="" decoding="async"><span>Tu iPhone actual</span></div>
+        <div class="hero-canje-phone"><img src="canje-iphone-actual.webp" alt="" decoding="async"><span>Tu iPhone actual</span></div>
         <div class="hero-canje-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
-        <div class="hero-canje-phone"><img src="17pro.webp" alt="" decoding="async"><span>Tu próximo iPhone</span></div>
+        <div class="hero-canje-phone"><img src="canje-iphone-proximo.webp" alt="" decoding="async"><span>Tu próximo iPhone</span></div>
       </div>
     </div>
     <ol class="hero-canje-steps" aria-label="Cómo funciona el plan canje">
