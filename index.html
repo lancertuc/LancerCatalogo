@@ -228,54 +228,129 @@
 
   /* HERO CANJE — lo primero que se ve */
   .hero-canje {
-    max-width: 640px;
-    margin: 0 auto 44px;
-    text-align: center;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+    align-items: center;
+    gap: 32px;
+    margin: 0 0 32px;
+    padding: clamp(28px, 4.5vw, 64px);
+    border-radius: 28px;
+    background: #f5f5f7;
+    border: 1px solid #e8e8ed;
+    overflow: hidden;
   }
+  .hero-canje-copy { position: relative; z-index: 1; min-width: 0; }
   .hero-canje-eyebrow {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--strong-blue);
-    margin-bottom: 14px;
-    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #005bb8;
+    background: #e6effc;
+    border-radius: 999px;
+    padding: 8px 12px;
+    margin-bottom: 18px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
   }
+  .hero-canje-eyebrow svg { width: 15px; height: 15px; }
   .hero-canje-title {
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
     font-weight: 700;
-    font-size: clamp(34px, 6.5vw, 56px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    color: var(--white);
-    margin-bottom: 14px;
+    font-size: clamp(36px, 4.6vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    color: #1d1d1f;
+    margin-bottom: 16px;
   }
-  .hero-canje-title .accent { color: var(--strong-blue); }
+  .hero-canje-title .accent { color: var(--strong-blue); display: block; }
   .hero-canje-sub {
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--gray-4);
-    max-width: 440px;
-    margin: 0 auto 24px;
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: #515154;
+    max-width: 470px;
+    margin-bottom: 24px;
     line-height: 1.5;
   }
   .hero-canje-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
     background: var(--strong-blue);
     color: #ffffff;
     border: none;
-    padding: 16px 32px;
+    padding: 17px 26px;
+    min-height: 54px;
     border-radius: var(--radius-xs);
     font-family: inherit;
     font-weight: 600;
-    font-size: 16px;
+    font-size: 17px;
     cursor: pointer;
-    transition: transform 0.15s ease;
+    transition: background .2s ease, transform .2s ease;
   }
-  .hero-canje-cta:hover { transform: scale(1.02); }
-  @media (max-width: 640px) {
-    .hero-canje { margin-bottom: 32px; }
-    .hero-canje-sub { font-size: 14px; }
-    .hero-canje-cta { width: 100%; padding: 16px; }
+  .hero-canje-cta:hover { background: #005ebd; transform: translateY(-2px); }
+  .hero-canje-cta:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 4px; }
+  .hero-canje-cta svg { width: 19px; height: 19px; flex-shrink: 0; }
+  .hero-canje-trust {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 15px;
+    color: #515154;
+    font-size: 12px;
+    font-weight: 500;
   }
+  .hero-canje-trust span { display: inline-flex; align-items: center; gap: 5px; }
+  .hero-canje-trust svg { width: 14px; height: 14px; color: #0071e3; flex-shrink: 0; }
+  .hero-canje-visual { min-width: 0; }
+  .hero-canje-phones {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-canje-phone { display: flex; align-items: center; flex-direction: column; min-width: 0; gap: 12px; }
+  .hero-canje-phone img { width: 100%; height: clamp(140px, 22vw, 240px); object-fit: contain; display: block; }
+  .hero-canje-phone:first-child img { transform: scale(.86); }
+  .hero-canje-phone span { font-size: 13px; font-weight: 600; text-align: center; color: #515154; }
+  .hero-canje-phone:last-child span { color: #005bb8; }
+  .hero-canje-arrow {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    background: #fff; border: 1px solid #e2e2e7;
+    border-radius: 50%; color: #0071e3;
+    margin-bottom: 25px;
+  }
+  .hero-canje-arrow svg { width: 22px; height: 22px; }
+  .hero-canje-steps {
+    grid-column: 1 / -1;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    border-top: 1px solid #dedee3;
+    padding-top: 22px;
+    margin-top: 2px;
+  }
+  .hero-canje-steps li { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; font-weight: 600; color: #424245; line-height: 1.35; }
+  .hero-canje-steps li > span { display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border: 1px solid #d2d2d7; background: white; border-radius: 50%; font-size: 12px; color: #005bb8; }
+  @media (max-width: 760px) {
+    .hero-canje { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 20px; gap: 22px; margin-bottom: 24px; border-radius: 22px; }
+    .hero-canje-title { font-size: clamp(33px, 8vw, 48px); margin-bottom: 12px; }
+    .hero-canje-eyebrow { margin-bottom: 12px; }
+    .hero-canje-sub { font-size: 15px; margin-bottom: 18px; }
+    .hero-canje-cta { width: 100%; padding: 15px 18px; }
+    .hero-canje-trust { justify-content: center; gap: 6px 12px; margin-top: 11px; }
+    .hero-canje-visual { width: 100%; max-width: 360px; margin: 0 auto; }
+    .hero-canje-phone img { height: clamp(112px, 34vw, 172px); }
+    .hero-canje-phone { gap: 4px; }
+    .hero-canje-steps { gap: 8px; padding-top: 15px; margin-top: 0; }
+    .hero-canje-steps li { flex-direction: column; align-items: center; text-align: center; font-size: 11px; gap: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-canje-cta { transition: none; } }
 
   /* HERO */
   .hero {
@@ -928,11 +1003,29 @@
     </a>
   </header>
 
-  <section class="hero-canje">
-    <span class="hero-canje-eyebrow">Cotizador de canje</span>
-    <h1 class="hero-canje-title">Cotizá tu iPhone<br><span class="accent">en menos de 30 segundos.</span></h1>
-    <p class="hero-canje-sub">Te decimos cuánto vale tu equipo al instante. Sin vueltas, sin compromiso.</p>
-    <button class="hero-canje-cta" onclick="openCanje()">Cotizar mi iPhone →</button>
+  <section class="hero-canje" aria-labelledby="canje-title">
+    <div class="hero-canje-copy">
+      <span class="hero-canje-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4"/></svg> Plan canje Lancer</span>
+      <h1 class="hero-canje-title" id="canje-title">Cotizá tu iPhone.<span class="accent">Estrená el próximo.</span></h1>
+      <p class="hero-canje-sub">Tu iPhone actual es parte de pago. Cotizalo y descubrí cuánto te falta para llevarte uno nuevo o seminuevo.</p>
+      <button type="button" class="hero-canje-cta" onclick="openCanje()">Cotizar mi iPhone <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <div class="hero-canje-trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Formulario en 30 segundos</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Sin compromiso</span>
+      </div>
+    </div>
+    <div class="hero-canje-visual" aria-hidden="true">
+      <div class="hero-canje-phones">
+        <div class="hero-canje-phone"><img src="13.webp" alt="" decoding="async"><span>Tu iPhone actual</span></div>
+        <div class="hero-canje-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+        <div class="hero-canje-phone"><img src="17pro.webp" alt="" decoding="async"><span>Tu próximo iPhone</span></div>
+      </div>
+    </div>
+    <ol class="hero-canje-steps" aria-label="Cómo funciona el plan canje">
+      <li><span aria-hidden="true">1</span> Cargá los datos de tu iPhone</li>
+      <li><span aria-hidden="true">2</span> Recibí tu cotización por WhatsApp</li>
+      <li><span aria-hidden="true">3</span> Elegí tu próximo iPhone</li>
+    </ol>
   </section>
 
   <div class="local-banner">
