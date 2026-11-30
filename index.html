@@ -1098,6 +1098,13 @@
 // NUEVOS = sellados
 // Para marcar como oferta: oferta: true
 const NUEVOS = [
+  { modelo: '18 Pro Max', cap: '256' },
+  { modelo: '18 Pro Max', cap: '512' },
+  { modelo: '18 Pro', cap: '256' },
+  { modelo: '18 Pro', cap: '512' },
+  { modelo: 'DUO', cap: '256' },
+  { modelo: 'Samsung Galaxy S25 Ultra', cap: '512', ram: '12GB', marca: 'Samsung' },
+  { modelo: 'Samsung Galaxy S26 Ultra', cap: '512', ram: '12GB', marca: 'Samsung' },
   { modelo: '17 Pro Max', cap: '256' },
   { modelo: '17 Pro', cap: '256' },
   { modelo: '17', cap: '256' },
@@ -1228,15 +1235,23 @@ function trackHeaderCTA() {
 let currentTab = 'nuevos';
 let currentFilter = 'all';
 
+function productImage(modelo) {
+  const file = IPHONE_IMAGES[modelo] || IPHONE_IMAGES['default'];
+  return file.startsWith('https://') ? file : 'iphones/' + file;
+}
 function getMockup(item) {
-  const modelKey = item.modelo;
-  const fileName = IPHONE_IMAGES[modelKey] || IPHONE_IMAGES['default'];
-  return `<img src="iphones/${fileName}" alt="iPhone ${modelKey}" class="iphone-img" loading="lazy" />`;
+  const name = item.marca === 'Samsung' ? item.modelo : 'iPhone ' + item.modelo;
+  return `<img src="${productImage(item.modelo)}" alt="${name}" class="iphone-img" loading="lazy" referrerpolicy="no-referrer" />`;
 }
 
 // Mapeo de modelo -> archivo de imagen
 // Para agregar nuevos modelos: subí la imagen a /iphones/ y agregá la entrada acá
 const IPHONE_IMAGES = {
+  '18 Pro': 'https://images.daarbakredoffice.dk/media/catalog/product/6/2/629358-67f6a7f02cc4f94a2160a04e549fd4e5_1.jpg',
+  '18 Pro Max': 'https://bestshop.com.py/img/1000x1000/products/599107242/iphone-18-pro-max-256gb-a3473-ll-a-esim-burgundy-cover-c.jpg',
+  'DUO': 'https://mac-center.com/cdn/shop/files/IMG-21463694_m_jpeg_1_ac3f0d4e-8fea-4a61-835f-7aec30f457c4.jpg?v=1788983400&width=1445',
+  'Samsung Galaxy S25 Ultra': 'https://cdn.mos.cms.futurecdn.net/ZHJFYXXoQBhNUqhZBjFeQE.jpg',
+  'Samsung Galaxy S26 Ultra': 'https://c.dns-shop.kz/thumb/st1/fit/500/500/2a51d71ae7da0d9620db93d16d2aadd3/98ae7e3c01e5d853f5deced1edf39d9e09becd89e4b4e9908d5ea79e5dcebe0f.jpg',
   '17 Pro Max': '17promax.webp',
   '17 Pro': '17pro.webp',
   '17': '17.webp',
@@ -1332,21 +1347,23 @@ function renderGrid() {
         ? `<span class="attr-pill asis">ASIS · como nuevo</span>`
         : `<span class="attr-pill bateria">Batería ${item.baterias.join(' · ')}</span>`
       : `<span class="attr-pill nuevo">Nuevo · sellado</span>`;
-    const garantiaInfo = isUsado
+    const garantiaInfo = item.marca === 'Samsung' ? `<span class="color-info">Garantía y colores a consultar</span>` : isUsado
       ? `<span class="color-info"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/></svg> 3 meses de garantía · colores a consultar</span>`
       : `<span class="color-info"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/></svg> Garantía Apple 1 año · colores a consultar</span>`;
 
+    const productName = item.marca === 'Samsung' ? item.modelo : 'iPhone ' + item.modelo;
+    const capacityText = item.ram ? item.ram + '/' + item.cap + 'GB' : item.cap + ' GB';
     const ofertaBadge = item.oferta ? `<div class="oferta-badge">🔥 OFERTA</div>` : '';
 
-    const waMsg = encodeURIComponent(`Hola! Quiero consultar precio y disponibilidad del iPhone ${item.modelo} de ${item.cap}GB${item.color ? ' (' + item.color + ')' : ''} para reservarlo en el local 🙌`);
+    const waMsg = encodeURIComponent(`Hola! Quiero consultar precio y disponibilidad del ${productName} de ${item.ram ? item.ram + '/' : ''}${item.cap}GB${item.color ? ' (' + item.color + ')' : ''} para reservarlo en el local 🙌`);
     const trackData = `${item.modelo}_${item.cap}GB`;
 
     return `
       <div class="card ${item.oferta ? 'card-oferta' : ''}">
         ${ofertaBadge}
         <div class="card-image">${getMockup(item)}</div>
-        <div class="card-model">iPhone ${item.modelo}</div>
-        <div class="card-capacity">${item.cap} GB</div>
+        <div class="card-model">${productName}</div>
+        <div class="card-capacity">${capacityText}</div>
         <div class="card-attrs">
           ${condPill}
           ${item.color ? `<span class="attr-pill color-pill color-${item.color.toLowerCase()}">${item.color === 'Orange' ? '🟠' : '⚪'} ${item.color}</span>` : ''}
@@ -1381,6 +1398,11 @@ function renderFilters() {
   // Sort modelos: by base number then by Pro Max > Pro > base
   modelos.sort((a,b) => {
     const ai = parseInt(a), bi = parseInt(b);
+    if (!Number.isFinite(ai) || !Number.isFinite(bi)) {
+      if (Number.isFinite(ai)) return -1;
+      if (Number.isFinite(bi)) return 1;
+      return a.localeCompare(b);
+    }
     if (ai !== bi) return bi - ai; // newer first
     const order = m => m.includes('Pro Max') ? 0 : m.includes('Pro') ? 1 : 2;
     return order(a) - order(b);
@@ -1549,17 +1571,17 @@ function updateCanjeMessage() {
 }
 
 // Init
-/* MÁS VENDIDOS: 17, 17 Pro, 17 Pro Max */
-const MAS_VENDIDOS = ['17', '17 Pro', '17 Pro Max'];
+/* MÁS VENDIDOS: 17, 18 Pro, 18 Pro Max */
+const MAS_VENDIDOS = ['17', '18 Pro', '18 Pro Max'];
 function renderMasVendidos() {
   const el = document.getElementById('masVendidos');
   if (!el) return;
   el.innerHTML = MAS_VENDIDOS.map(modelo => {
-    const fileName = IPHONE_IMAGES[modelo] || IPHONE_IMAGES['default'];
+    const fileName = productImage(modelo);
     const waMsg = encodeURIComponent(`Hola! Me interesa el iPhone ${modelo} que vi en el catálogo.`);
     return `
       <a class="mv-card" href="https://wa.me/${PHONE}?text=${waMsg}" target="_blank">
-        <img src="iphones/${fileName}" alt="iPhone ${modelo}" loading="lazy" />
+        <img src="${fileName}" alt="iPhone ${modelo}" loading="lazy" referrerpolicy="no-referrer" />
         <div class="mv-name">iPhone ${modelo}</div>
       </a>
     `;
