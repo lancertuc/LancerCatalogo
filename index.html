@@ -226,132 +226,63 @@
     .mv-card .mv-name { font-size: 12px; }
   }
 
-  /* HERO CANJE — lo primero que se ve */
+  /* HERO CANJE — formulario visible desde el inicio */
   .hero-canje {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
-    align-items: center;
-    gap: 32px;
-    margin: 0 0 32px;
-    padding: clamp(28px, 4.5vw, 64px);
-    border-radius: 28px;
+    margin: 0 0 28px;
+    padding: clamp(18px, 2.7vw, 34px);
+    border-radius: 24px;
     background: #f5f5f7;
     border: 1px solid #e8e8ed;
-    overflow: hidden;
+    scroll-margin-top: 12px;
   }
-  .hero-canje-copy { position: relative; z-index: 1; min-width: 0; }
-  .hero-canje-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #005bb8;
-    background: #e6effc;
-    border-radius: 999px;
-    padding: 8px 12px;
-    margin-bottom: 18px;
-    letter-spacing: .06em;
-    text-transform: uppercase;
+  .canje-heading { margin-bottom: 18px; }
+  .hero-canje-eyebrow { display: inline-block; color: #005bb8; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 7px; }
+  .hero-canje-title { font-size: clamp(29px, 4vw, 47px); letter-spacing: -.04em; line-height: 1.1; color: #1d1d1f; margin-bottom: 7px; }
+  .hero-canje-title .accent { color: var(--strong-blue); }
+  .hero-canje-sub { color: #515154; font-size: 15px; line-height: 1.45; }
+  .canje-columns { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; align-items: stretch; }
+  .canje-panel { min-width: 0; background: #fff; border: 1px solid #e1e1e6; border-radius: 18px; padding: clamp(14px, 2vw, 24px); }
+  .canje-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 94px; margin-bottom: 14px; }
+  .canje-panel-heading > div { min-width: 0; }
+  .canje-panel-heading img { display: block; width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; mix-blend-mode: multiply; }
+  .canje-next .canje-panel-heading img { width: min(32%, 150px); }
+  .canje-step { display: inline-block; color: #0065c8; font-size: 11px; font-weight: 700; letter-spacing: .07em; margin-bottom: 5px; }
+  .canje-panel h2 { color: #1d1d1f; font-size: clamp(20px, 2.2vw, 27px); line-height: 1.15; letter-spacing: -.03em; margin-bottom: 5px; }
+  .canje-panel-heading p { font-size: 13px; line-height: 1.35; color: #515154; }
+  .canje-field { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #626266; margin: 14px 0 6px; }
+  .canje-current select { width: 100%; min-height: 47px; border: 1px solid #d2d2d7; border-radius: 10px; background: #f5f5f7; color: #1d1d1f; font: inherit; font-size: 16px; padding: 10px 12px; }
+  .canje-current select:disabled { opacity: .6; }
+  .canje-current select:focus-visible, .canje-tab:focus-visible, .canje-choice:focus-within, .canje-send:focus-visible, .canje-choices:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
+  .canje-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #f0f0f3; margin-bottom: 10px; }
+  .canje-tab { flex: 1; min-width: 0; border: 0; border-radius: 9px; padding: 10px 6px; font: inherit; font-size: 13px; font-weight: 600; color: #515154; background: transparent; cursor: pointer; }
+  .canje-tab.active { background: #fff; color: #005bb8; box-shadow: 0 1px 4px #00000012; }
+  .canje-tab span:not(:empty) { margin-left: 3px; }
+  .canje-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; max-height: 218px; overflow-y: auto; align-content: start; padding: 2px 5px 4px 2px; scrollbar-width: thin; }
+  .canje-choices[hidden], .canje-selection-summary [hidden], .canje-selected-names[hidden] { display: none; }
+  .canje-choice { display: flex; align-items: center; gap: 8px; min-height: 43px; min-width: 0; padding: 9px; border: 1px solid #dedee3; border-radius: 10px; color: #1d1d1f; background: #fff; font-size: 12px; font-weight: 500; line-height: 1.3; cursor: pointer; overflow-wrap: anywhere; }
+  .canje-choice input { accent-color: #0071e3; width: 17px; height: 17px; flex: 0 0 17px; cursor: pointer; }
+  .canje-choice:has(input:checked) { background: #edf5ff; border-color: #0071e3; color: #005bb8; }
+  .canje-selection-summary { display: flex; justify-content: space-between; gap: 8px; align-items: center; color: #005bb8; font-size: 12px; font-weight: 600; margin-top: 10px; }
+  .canje-selection-summary button { font: inherit; color: #005bb8; border: 0; background: transparent; text-decoration: underline; cursor: pointer; }
+  .canje-selected-names { font-size: 12px; line-height: 1.4; color: #424245; margin-top: 5px; max-height: 66px; overflow-y: auto; overflow-wrap: anywhere; }
+  .canje-optional { font-size: 12px; color: #626266; margin-top: 8px; }
+  .hero-canje .canje-send { margin-top: 14px; font-size: 16px; min-height: 50px; background: #168a45; }
+  .hero-canje .canje-send:hover { background: #11753a; }
+  .hero-canje .canje-note { margin-top: 9px; color: #626266; }
+  @media (max-width: 720px) {
+    .hero-canje { padding: 14px; border-radius: 19px; margin-bottom: 20px; }
+    .canje-heading { margin-bottom: 12px; }
+    .hero-canje-sub { font-size: 14px; }
+    .canje-columns { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    .canje-panel { padding: 14px; border-radius: 14px; }
+    .canje-panel-heading { min-height: 66px; margin-bottom: 7px; }
+    .canje-panel-heading img { height: 68px; width: 65px; }
+    .canje-next .canje-panel-heading img { width: min(34%, 110px); }
+    .canje-field { margin-top: 10px; }
+    .canje-choices { max-height: 224px; }
+    .hero-canje .canje-send { font-size: 14px; }
   }
-  .hero-canje-eyebrow svg { width: 15px; height: 15px; }
-  .hero-canje-title {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 700;
-    font-size: clamp(36px, 4.6vw, 64px);
-    line-height: 1.04;
-    letter-spacing: -.045em;
-    color: #1d1d1f;
-    margin-bottom: 16px;
-  }
-  .hero-canje-title .accent { color: var(--strong-blue); display: block; }
-  .hero-canje-sub {
-    font-size: clamp(15px, 1.6vw, 18px);
-    color: #515154;
-    max-width: 470px;
-    margin-bottom: 24px;
-    line-height: 1.5;
-  }
-  .hero-canje-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    background: var(--strong-blue);
-    color: #ffffff;
-    border: none;
-    padding: 17px 26px;
-    min-height: 54px;
-    border-radius: var(--radius-xs);
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 17px;
-    cursor: pointer;
-    transition: background .2s ease, transform .2s ease;
-  }
-  .hero-canje-cta:hover { background: #005ebd; transform: translateY(-2px); }
-  .hero-canje-cta:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 4px; }
-  .hero-canje-cta svg { width: 19px; height: 19px; flex-shrink: 0; }
-  .hero-canje-trust {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    margin-top: 15px;
-    color: #515154;
-    font-size: 12px;
-    font-weight: 500;
-  }
-  .hero-canje-trust span { display: inline-flex; align-items: center; gap: 5px; }
-  .hero-canje-trust svg { width: 14px; height: 14px; color: #0071e3; flex-shrink: 0; }
-  .hero-canje-visual { min-width: 0; }
-  .hero-canje-phones {
-    display: grid;
-    grid-template-columns: minmax(0, .85fr) 44px minmax(0, 1.45fr);
-    align-items: center;
-    gap: 10px;
-  }
-  .hero-canje-phone { display: flex; align-items: center; flex-direction: column; min-width: 0; gap: 12px; }
-  .hero-canje-phone img { width: 100%; height: clamp(140px, 22vw, 240px); object-fit: contain; display: block; }
-  .hero-canje-phone img { mix-blend-mode: multiply; }
-  .hero-canje-phone:first-child img { transform: scale(.93); }
-  .hero-canje-phone span { font-size: 13px; font-weight: 600; text-align: center; color: #515154; }
-  .hero-canje-phone:last-child span { color: #005bb8; }
-  .hero-canje-arrow {
-    width: 44px; height: 44px;
-    display: grid; place-items: center;
-    background: #fff; border: 1px solid #e2e2e7;
-    border-radius: 50%; color: #0071e3;
-    margin-bottom: 25px;
-  }
-  .hero-canje-arrow svg { width: 22px; height: 22px; }
-  .hero-canje-steps {
-    grid-column: 1 / -1;
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    border-top: 1px solid #dedee3;
-    padding-top: 22px;
-    margin-top: 2px;
-  }
-  .hero-canje-steps li { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; font-weight: 600; color: #424245; line-height: 1.35; }
-  .hero-canje-steps li > span { display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border: 1px solid #d2d2d7; background: white; border-radius: 50%; font-size: 12px; color: #005bb8; }
-  @media (max-width: 760px) {
-    .hero-canje { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 20px; gap: 22px; margin-bottom: 24px; border-radius: 22px; }
-    .hero-canje-title { font-size: clamp(33px, 8vw, 48px); margin-bottom: 12px; }
-    .hero-canje-eyebrow { margin-bottom: 12px; }
-    .hero-canje-sub { font-size: 15px; margin-bottom: 18px; }
-    .hero-canje-cta { width: 100%; padding: 15px 18px; }
-    .hero-canje-trust { justify-content: center; gap: 6px 12px; margin-top: 11px; }
-    .hero-canje-visual { width: 100%; max-width: 360px; margin: 0 auto; }
-    .hero-canje-phone img { height: clamp(112px, 34vw, 172px); }
-    .hero-canje-phone { gap: 4px; }
-    .hero-canje-steps { gap: 8px; padding-top: 15px; margin-top: 0; }
-    .hero-canje-steps li { flex-direction: column; align-items: center; text-align: center; font-size: 11px; gap: 5px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .hero-canje-cta { transition: none; } }
+  @media (max-width: 350px) { .canje-choices { grid-template-columns: minmax(0,1fr); } }
 
   /* HERO */
   .hero {
@@ -1000,29 +931,92 @@
     <img src="logo.png" alt="Lancer" class="logo-img">
   </header>
 
-  <section class="hero-canje" aria-labelledby="canje-title">
-    <div class="hero-canje-copy">
-      <span class="hero-canje-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4"/></svg> Plan canje Lancer</span>
-      <h1 class="hero-canje-title" id="canje-title">Cotizá tu iPhone.<span class="accent">Estrená el próximo.</span></h1>
-      <p class="hero-canje-sub">Tu iPhone actual es parte de pago. Cotizalo y descubrí cuánto te falta para llevarte uno nuevo o seminuevo.</p>
-      <button type="button" class="hero-canje-cta" onclick="openCanje()">Cotizar mi iPhone <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-      <div class="hero-canje-trust">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Formulario en 30 segundos</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Sin compromiso</span>
-      </div>
+  <section class="hero-canje" id="canje" aria-labelledby="canje-title">
+    <div class="canje-heading">
+      <span class="hero-canje-eyebrow">Plan canje Lancer</span>
+      <h1 class="hero-canje-title" id="canje-title">Cotizá tu iPhone. <span class="accent">Estrená el próximo.</span></h1>
+      <p class="hero-canje-sub">Completá los datos de tu equipo, elegí los modelos que te interesan y recibí tu cotización por WhatsApp.</p>
     </div>
-    <div class="hero-canje-visual" aria-hidden="true">
-      <div class="hero-canje-phones">
-        <div class="hero-canje-phone"><img src="canje-iphone-actual.webp" alt="" decoding="async"><span>Tu iPhone actual</span></div>
-        <div class="hero-canje-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
-        <div class="hero-canje-phone"><img src="canje-iphone-proximo.webp" alt="" decoding="async"><span>Tu próximo iPhone</span></div>
+    <form id="canjeForm" class="canje-form">
+      <div class="canje-columns">
+        <div class="canje-panel canje-current">
+          <div class="canje-panel-heading">
+            <div><span class="canje-step">01 · ENTREGÁS</span><h2>Tu iPhone actual</h2><p>Contanos qué equipo tenés.</p></div>
+            <img src="canje-iphone-actual.webp" alt="" decoding="async">
+          </div>
+          <label class="canje-field" for="cModel">Modelo</label>
+          <select id="cModel" required></select>
+          <label class="canje-field" for="cCap">Capacidad</label>
+          <select id="cCap" required></select>
+          <label class="canje-field" for="cBat">Estado de la batería</label>
+          <select id="cBat" required>
+            <option value="">Seleccioná el estado</option>
+            <option value="alta">94% — 100% (muy buena)</option>
+            <option value="media">87% — 93% (normal)</option>
+            <option value="baja">83% — 86% (gastada)</option>
+            <option value="muybaja">Menos de 83% (necesita cambio)</option>
+          </select>
+        </div>
+        <div class="canje-panel canje-next">
+          <div class="canje-panel-heading">
+            <div><span class="canje-step">02 · ELEGÍS</span><h2>Tu próximo iPhone</h2><p>Podés seleccionar varios modelos.</p></div>
+            <img src="canje-iphone-proximo.webp" alt="" decoding="async">
+          </div>
+          <div class="canje-tabs" role="group" aria-label="Condición del equipo buscado">
+            <button type="button" class="canje-tab active" aria-pressed="true" aria-controls="canjeSellados" data-interest-tab="sellados">Sellados <span id="canjeCountSellados"></span></button>
+            <button type="button" class="canje-tab" aria-pressed="false" aria-controls="canjeUsados" data-interest-tab="usados">Usados <span id="canjeCountUsados"></span></button>
+          </div>
+          <div class="canje-choices" id="canjeSellados" aria-label="Modelos sellados" role="group" tabindex="0">
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="sellados" value="iPhone 16 128GB"><span>iPhone 16 128GB</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="sellados" value="iPhone 17 256GB"><span>iPhone 17 256GB</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="sellados" value="iPhone 18 Pro 256GB"><span>iPhone 18 Pro 256GB</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="sellados" value="iPhone 18 Pro 512GB"><span>iPhone 18 Pro 512GB</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="sellados" value="iPhone 18 Pro Max 256GB"><span>iPhone 18 Pro Max 256GB</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="sellados" value="iPhone 18 Pro Max 512GB"><span>iPhone 18 Pro Max 512GB</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="sellados" value="iPhone DUO 256GB"><span>iPhone DUO 256GB</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="sellados" value="Samsung Galaxy S25 Ultra 12GB/512GB"><span>Samsung Galaxy S25 Ultra 12GB/512GB</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="sellados" value="Samsung Galaxy S26 Ultra 12GB/512GB"><span>Samsung Galaxy S26 Ultra 12GB/512GB</span></label>
+          </div>
+          <div class="canje-choices" id="canjeUsados" aria-label="Modelos usados" role="group" tabindex="0" hidden>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 12 mini"><span>iPhone 12 mini</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 12"><span>iPhone 12</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 12 Pro"><span>iPhone 12 Pro</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 12 Pro Max"><span>iPhone 12 Pro Max</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 13 mini"><span>iPhone 13 mini</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 13"><span>iPhone 13</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 13 Pro"><span>iPhone 13 Pro</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 13 Pro Max"><span>iPhone 13 Pro Max</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 14"><span>iPhone 14</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 14 Plus"><span>iPhone 14 Plus</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 14 Pro"><span>iPhone 14 Pro</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 14 Pro Max"><span>iPhone 14 Pro Max</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 15"><span>iPhone 15</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 15 Plus"><span>iPhone 15 Plus</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 15 Pro"><span>iPhone 15 Pro</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 15 Pro Max"><span>iPhone 15 Pro Max</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 16e"><span>iPhone 16e</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 16"><span>iPhone 16</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 16 Plus"><span>iPhone 16 Plus</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 16 Pro"><span>iPhone 16 Pro</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 16 Pro Max"><span>iPhone 16 Pro Max</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 17e"><span>iPhone 17e</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 17"><span>iPhone 17</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone Air"><span>iPhone Air</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 17 Pro"><span>iPhone 17 Pro</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 17 Pro Max"><span>iPhone 17 Pro Max</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 18"><span>iPhone 18</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 18 Pro"><span>iPhone 18 Pro</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone 18 Pro Max"><span>iPhone 18 Pro Max</span></label>
+          <label class="canje-choice"><input type="checkbox" name="canje-interest" data-group="usados" value="iPhone DUO"><span>iPhone DUO</span></label>
+          </div>
+          <div class="canje-selection-summary" aria-live="polite"><span id="canjeSelectionCount">Ningún modelo seleccionado</span><button type="button" id="canjeClear" hidden>Limpiar selección</button></div>
+          <p id="canjeSelectedNames" class="canje-selected-names" hidden></p>
+          <p class="canje-optional">Si todavía no sabés cuál elegir, te asesoramos.</p>
+        </div>
       </div>
-    </div>
-    <ol class="hero-canje-steps" aria-label="Cómo funciona el plan canje">
-      <li><span aria-hidden="true">1</span> Cargá los datos de tu iPhone</li>
-      <li><span aria-hidden="true">2</span> Recibí tu cotización por WhatsApp</li>
-      <li><span aria-hidden="true">3</span> Elegí tu próximo iPhone</li>
-    </ol>
+      <button type="submit" class="modal-cta canje-send" id="canjeWa"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:8px;vertical-align:-3px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Enviar consulta por WhatsApp</button>
+      <p class="canje-note">Sin compromiso · Tu equipo es parte de pago · Lancer, Yerba Buena</p>
+    </form>
   </section>
 
   <div class="local-banner">
@@ -1096,32 +1090,6 @@
   </footer>
 </div>
 
-<!-- MODAL CANJE -->
-<div class="modal-overlay" id="canjeModal" onclick="if(event.target===this) closeCanje()">
-  <div class="modal">
-    <button class="modal-close" onclick="closeCanje()">×</button>
-    <h2>Canjeá tu <span class="accent">iPhone usado</span></h2>
-    <p class="sub">Completá los datos de tu equipo y te pasamos cotización por WhatsApp.</p>
-
-    <label>Modelo</label>
-    <select id="cModel"></select>
-    <label>Capacidad</label>
-    <select id="cCap"></select>
-    <label>Estado de la batería</label>
-    <select id="cBat">
-      <option value="alta">94% — 100% (muy buena)</option>
-      <option value="media">87% — 93% (normal)</option>
-      <option value="baja">83% — 86% (gastada)</option>
-      <option value="muybaja">Menos de 83% (necesita cambio)</option>
-    </select>
-
-    <a class="modal-cta" id="canjeWa" href="#" target="_blank" onclick="trackSendCanjeFromUI()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:8px;vertical-align:-3px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      Enviar consulta por WhatsApp
-    </a>
-    <p class="canje-note">Recibimos tu equipo como parte de pago de un iPhone nuevo o usado.</p>
-  </div>
-</div>
 
 <script>
 /* =========================================================
@@ -1490,6 +1458,10 @@ const BATERIA_LABELS = {
   muybaja: 'menos de 83%',
 };
 
+function selectedCanjeModels() {
+  return Array.from(document.querySelectorAll('input[name="canje-interest"]:checked'));
+}
+
 function populateCanje() {
   const modelSel = document.getElementById('cModel');
   const modelos = Object.keys(CANJE_MODELOS);
@@ -1499,38 +1471,82 @@ function populateCanje() {
     const order = m => m.includes('Pro Max') ? 2 : m.includes('Pro') ? 1 : 0;
     return order(a) - order(b);
   });
-  modelSel.innerHTML = modelos.map(m => `<option value="${m}">iPhone ${m}</option>`).join('');
+  modelSel.innerHTML = '<option value="">Seleccioná tu modelo</option>' + modelos.map(m => '<option value="' + m + '">iPhone ' + m + '</option>').join('');
   updateCanjeCap();
   modelSel.addEventListener('change', updateCanjeCap);
-  document.getElementById('cCap').addEventListener('change', updateCanjeMessage);
-  document.getElementById('cBat').addEventListener('change', updateCanjeMessage);
+  document.querySelectorAll('[data-interest-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.dataset.interestTab;
+      document.querySelectorAll('[data-interest-tab]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      document.getElementById('canjeSellados').hidden = group !== 'sellados';
+      document.getElementById('canjeUsados').hidden = group !== 'usados';
+    });
+  });
+  document.querySelectorAll('input[name="canje-interest"]').forEach(input => input.addEventListener('change', updateCanjeSelection));
+  document.getElementById('canjeClear').addEventListener('click', () => {
+    selectedCanjeModels().forEach(input => { input.checked = false; });
+    updateCanjeSelection();
+  });
+  document.getElementById('canjeForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const url = updateCanjeMessage();
+    if (!url) return;
+    trackSendCanjeFromUI();
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+  let tracked = false;
+  document.getElementById('canjeForm').addEventListener('change', () => {
+    if (!tracked) { tracked = true; trackOpenCanje(); }
+  });
+  updateCanjeSelection();
 }
 
 function updateCanjeCap() {
   const modelo = document.getElementById('cModel').value;
-  const caps = CANJE_MODELOS[modelo];
+  const caps = CANJE_MODELOS[modelo] || [];
   const capSel = document.getElementById('cCap');
-  capSel.innerHTML = caps.map(c => `<option value="${c}">${c} GB</option>`).join('');
-  updateCanjeMessage();
+  capSel.innerHTML = '<option value="">Seleccioná la capacidad</option>' + caps.map(c => '<option value="' + c + '">' + c + ' GB</option>').join('');
+  capSel.disabled = !caps.length;
+}
+
+function updateCanjeSelection() {
+  const selected = selectedCanjeModels();
+  const sealed = selected.filter(x => x.dataset.group === 'sellados').length;
+  const used = selected.filter(x => x.dataset.group === 'usados').length;
+  document.getElementById('canjeCountSellados').textContent = sealed ? '(' + sealed + ')' : '';
+  document.getElementById('canjeCountUsados').textContent = used ? '(' + used + ')' : '';
+  document.getElementById('canjeSelectionCount').textContent = selected.length ? selected.length + (selected.length === 1 ? ' modelo seleccionado' : ' modelos seleccionados') : 'Ningún modelo seleccionado';
+  document.getElementById('canjeClear').hidden = !selected.length;
+  const names = document.getElementById('canjeSelectedNames');
+  names.hidden = !selected.length;
+  names.textContent = selected.map(x => x.value + ' (' + (x.dataset.group === 'sellados' ? 'sellado' : 'usado') + ')').join(' · ');
 }
 
 function updateCanjeMessage() {
   const modelo = document.getElementById('cModel').value;
   const cap = document.getElementById('cCap').value;
   const bat = document.getElementById('cBat').value;
-  const batLabel = BATERIA_LABELS[bat];
-  const msg = encodeURIComponent(`Hola Lancer! Quiero cotizar el canje de mi iPhone ${modelo} de ${cap}GB con batería al ${batLabel}.`);
-  document.getElementById('canjeWa').href = `https://wa.me/${PHONE}?text=${msg}`;
-}
-
-function openCanje() {
-  document.getElementById('canjeModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  trackOpenCanje();
-}
-function closeCanje() {
-  document.getElementById('canjeModal').classList.remove('open');
-  document.body.style.overflow = '';
+  if (!modelo || !cap || !BATERIA_LABELS[bat]) return null;
+  const selected = selectedCanjeModels();
+  const lines = [
+    '¡Hola Lancer! Quiero cotizar un plan canje.',
+    '',
+    '*Mi equipo actual:*',
+    'iPhone ' + modelo + ' · ' + cap + 'GB',
+    'Batería: ' + BATERIA_LABELS[bat],
+    '',
+    '*Equipos que me interesan:*'
+  ];
+  [['sellados','Sellados'],['usados','Usados']].forEach(([group,label]) => {
+    const matches = selected.filter(x => x.dataset.group === group);
+    if (matches.length) lines.push(label + ':', ...matches.map(x => '• ' + x.value));
+  });
+  if (!selected.length) lines.push('Todavía no elegí modelo, me gustaría recibir asesoramiento.');
+  return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
 }
 
 // Init
